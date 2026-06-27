@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block page_title %}Schedule Trip{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:700px;">
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Vehicle</label>
+                <select name="vehicle_id" class="form-control" required>
+                    {% for v in vehicles %}
+                    <option value="{{ v.id }}">{{ v.plate_number }} — {{ v.make }} {{ v.model }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Driver</label>
+                <select name="driver_id" class="form-control" required>
+                    {% for d in drivers %}
+                    <option value="{{ d.id }}">{{ d.name }} ({{ d.license_number }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Origin</label>
+                <input type="text" name="origin" class="form-control" required placeholder="Kigali">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Destination</label>
+                <input type="text" name="destination" class="form-control" required placeholder="Gisenyi">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Scheduled Start</label>
+                <input type="datetime-local" name="scheduled_start" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Distance (km)</label>
+                <input type="number" step="0.1" name="distance_km" class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Cargo Description</label>
+                <input type="text" name="cargo_description" class="form-control" placeholder="General goods">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cargo Weight (kg)</label>
+                <input type="number" step="0.1" name="cargo_weight_kg" class="form-control">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Schedule Trip</button>
+            <a href="{{ url_for('trips.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

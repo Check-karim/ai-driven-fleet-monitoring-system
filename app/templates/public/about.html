@@ -1,0 +1,121 @@
+{% extends "public/base.html" %}
+{% block title %}About Us | Horizon Express Ltd{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="public-container">
+        <span class="hero-badge">Our Story</span>
+        <h1>About Horizon Express Ltd</h1>
+        <p class="hero-lead" style="max-width:640px;">
+            A Rwandan logistics company committed to connecting businesses and communities
+            through reliable, technology-driven transport solutions.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="public-container about-grid">
+        <div class="about-content">
+            <h2>Who We Are</h2>
+            <p>
+                Founded in Kigali, <strong>Horizon Express Ltd</strong> has grown into a trusted name in
+                freight and passenger logistics across Rwanda. From the bustling streets of the capital to
+                corridors linking Gisenyi, Musanze, Huye, and Rwamagana, we keep goods and people moving
+                safely and on time.
+            </p>
+            <p>
+                Our fleet spans trucks, vans, and buses — each maintained to the highest standards and
+                monitored through our proprietary AI fleet management platform. We believe that modern
+                logistics demands modern tools, which is why we invest in predictive analytics, real-time
+                tracking, and data-driven decision making.
+            </p>
+        </div>
+        <div class="about-card">
+            <h3>At a Glance</h3>
+            <ul class="about-facts">
+                <li><span>📍</span> Headquarters in Kigali, Rwanda</li>
+                <li><span>🚛</span> Fleet of trucks, vans & buses</li>
+                <li><span>🛣️</span> Nationwide & cross-border routes</li>
+                <li><span>🤖</span> AI-powered fleet monitoring</li>
+                <li><span>👥</span> Experienced drivers & staff</li>
+                <li><span>✅</span> Licensed & fully insured</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="public-container">
+        <div class="section-header">
+            <h2>Our Mission & Values</h2>
+            <p>The principles that guide every delivery we make.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>🎯 Mission</h3>
+                <p>To deliver exceptional logistics services across Rwanda by combining experienced drivers, a well-maintained fleet, and cutting-edge technology.</p>
+            </div>
+            <div class="value-card">
+                <h3>👁️ Vision</h3>
+                <p>To become East Africa's most trusted and technologically advanced logistics partner, setting the standard for fleet safety and efficiency.</p>
+            </div>
+            <div class="value-card">
+                <h3>🤝 Integrity</h3>
+                <p>We operate with transparency and accountability — every trip, every fuel log, and every maintenance record is tracked and auditable.</p>
+            </div>
+            <div class="value-card">
+                <h3>🛡️ Safety First</h3>
+                <p>Driver training, vehicle inspections, and AI-powered alerts ensure our fleet meets Rwanda's road safety standards.</p>
+            </div>
+            <div class="value-card">
+                <h3>🌱 Sustainability</h3>
+                <p>Route optimization and fuel efficiency monitoring help reduce our environmental footprint on Rwanda's beautiful landscapes.</p>
+            </div>
+            <div class="value-card">
+                <h3>💡 Innovation</h3>
+                <p>Our AI fleet platform predicts maintenance needs, detects anomalies, and helps us serve customers better every day.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="public-container">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Comprehensive logistics solutions tailored for Rwanda's market.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-item">
+                <h4>Freight & Cargo</h4>
+                <p>Heavy and light cargo transport between cities and across borders.</p>
+            </div>
+            <div class="service-item">
+                <h4>Last-Mile Delivery</h4>
+                <p>Reliable urban and rural delivery within Kigali and provincial districts.</p>
+            </div>
+            <div class="service-item">
+                <h4>Fleet Leasing</h4>
+                <p>Well-maintained vehicles available for short and long-term business needs.</p>
+            </div>
+            <div class="service-item">
+                <h4>Corporate Transport</h4>
+                <p>Scheduled bus and van services for organizations and institutions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="public-container cta-banner">
+        <div>
+            <h2>Partner with Horizon Express</h2>
+            <p>Whether you need transport services or access to our fleet management platform, we're here to help.</p>
+        </div>
+        <div class="hero-actions" style="flex-shrink:0;">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Fleet Portal</a>
+            <a href="{{ url_for('public.index') }}" class="btn btn-outline btn-lg">Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

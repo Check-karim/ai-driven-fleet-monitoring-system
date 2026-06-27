@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block page_title %}Fuel Logs{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('fuel.create') }}" class="btn btn-primary">+ Log Fuel</a>
+{% endblock %}
+
+{% block content %}
+<div class="stats-grid" style="margin-bottom:1.5rem;">
+    <div class="stat-card">
+        <div class="stat-icon orange">⛽</div>
+        <div><div class="stat-value">{{ "{:,.1f}".format(total_liters) }}</div><div class="stat-label">Total Liters</div></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div><div class="stat-value">{{ "{:,.0f}".format(total_cost) }}</div><div class="stat-label">Total Cost (RWF)</div></div>
+    </div>
+</div>
+
+<div class="card">
+    {% if logs %}
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Vehicle</th><th>Liters</th><th>Cost (RWF)</th><th>Odometer</th><th>Station</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+            {% for l in logs %}
+            <tr>
+                <td>{{ l.logged_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ l.vehicle.plate_number if l.vehicle else '—' }}</td>
+                <td>{{ l.liters }}</td>
+                <td>{{ "{:,.0f}".format(l.cost_rwf|float) }}</td>
+                <td>{{ "{:,.0f}".format(l.odometer_km|float) }} km</td>
+                <td>{{ l.fuel_station or '—' }}</td>
+                <td>{{ l.location or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="icon">⛽</div><p>No fuel logs</p></div>
+    {% endif %}
+</div>
+{% endblock %}

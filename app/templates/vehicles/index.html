@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block page_title %}Vehicles{% endblock %}
+{% block top_actions %}
+{% if current_user.is_admin %}
+<a href="{{ url_for('vehicles.create') }}" class="btn btn-primary">+ Add Vehicle</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="filters">
+    <a href="{{ url_for('vehicles.index') }}" class="filter-pill {% if not status_filter %}active{% endif %}">All</a>
+    <a href="{{ url_for('vehicles.index', status='active') }}" class="filter-pill {% if status_filter == 'active' %}active{% endif %}">Active</a>
+    <a href="{{ url_for('vehicles.index', status='on_trip') }}" class="filter-pill {% if status_filter == 'on_trip' %}active{% endif %}">On Trip</a>
+    <a href="{{ url_for('vehicles.index', status='maintenance') }}" class="filter-pill {% if status_filter == 'maintenance' %}active{% endif %}">Maintenance</a>
+</div>
+
+<div class="card">
+    {% if vehicles %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Plate</th><th>Vehicle</th><th>Type</th><th>Status</th>
+                    <th>Odometer</th><th>Fuel</th><th>Location</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vehicles %}
+                <tr>
+                    <td><strong>{{ v.plate_number }}</strong></td>
+                    <td>{{ v.make }} {{ v.model }} ({{ v.year }})</td>
+                    <td>{{ v.vehicle_type }}</td>
+                    <td><span class="badge badge-{{ v.status }}">{{ v.status }}</span></td>
+                    <td>{{ "{:,.0f}".format(v.odometer_km|float) }} km</td>
+                    <td>{{ v.fuel_level_pct|float|round|int }}%</td>
+                    <td>{{ v.current_location or '—' }}</td>
+                    <td>
+                        <a href="{{ url_for('vehicles.detail', vehicle_id=v.id) }}" class="btn btn-outline btn-sm">View</a>
+                        {% if current_user.is_admin %}
+                        <a href="{{ url_for('vehicles.edit', vehicle_id=v.id) }}" class="btn btn-outline btn-sm">Edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="icon">🚚</div><p>No vehicles found</p></div>
+    {% endif %}
+</div>
+{% endblock %}

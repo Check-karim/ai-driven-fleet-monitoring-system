@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block page_title %}Live Tracking{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:1rem;">
+    <p style="color:var(--text-muted);font-size:0.85rem;">
+        Real-time fleet positions across Rwanda. Click a marker for vehicle details.
+    </p>
+</div>
+<div id="map"></div>
+
+<div class="card" style="margin-top:1.5rem;">
+    <div class="card-header"><h3 class="card-title">Fleet Positions</h3></div>
+    <div id="vehicle-list">
+        {% for v in vehicles %}
+        <div class="insight-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+                <strong>{{ v.plate_number }}</strong> — {{ v.make }} {{ v.model }}
+                <div style="font-size:0.8rem;color:var(--text-muted);">{{ v.current_location or 'Location unknown' }}</div>
+            </div>
+            <span class="badge badge-{{ v.status }}">{{ v.status }}</span>
+        </div>
+        {% else %}
+        <div class="empty-state"><div class="icon">📍</div><p>No vehicles with GPS data</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([-1.9403, 29.8739], 8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const statusColors = {
+    active: '#10b981', on_trip: '#3b82f6', maintenance: '#f59e0b', inactive: '#64748b'
+};
+
+fetch('{{ url_for("tracking.api_positions") }}')
+    .then(r => r.json())
+    .then(vehicles => {
+        vehicles.forEach(v => {
+            const color = statusColors[v.status] || '#3b82f6';
+            const icon = L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background:${color};width:28px;height:28px;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;">🚛</div>`,
+                iconSize: [28, 28], iconAnchor: [14, 14]
+            });
+            L.marker([v.lat, v.lng], { icon })
+                .addTo(map)
+                .bindPopup(`<strong>${v.plate}</strong><br>${v.make} ${v.model}<br>Status: ${v.status}<br>Fuel: ${v.fuel}%<br>${v.location || ''}`);
+        });
+        if (vehicles.length > 0) {
+            const bounds = L.latLngBounds(vehicles.map(v => [v.lat, v.lng]));
+            map.fitBounds(bounds, { padding: [50, 50] });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block page_title %}Drivers{% endblock %}
+{% block top_actions %}
+{% if current_user.is_admin %}
+<a href="{{ url_for('drivers.create') }}" class="btn btn-primary">+ Add Driver</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if drivers %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Name</th><th>License</th><th>Category</th><th>Expiry</th><th>Status</th><th>Rating</th><th>Trips</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for d in drivers %}
+                <tr>
+                    <td><strong>{{ d.name }}</strong></td>
+                    <td>{{ d.license_number }}</td>
+                    <td>{{ d.license_category }}</td>
+                    <td>{{ d.license_expiry }}</td>
+                    <td><span class="badge badge-{{ d.status }}">{{ d.status }}</span></td>
+                    <td>⭐ {{ d.rating }}</td>
+                    <td>{{ d.total_trips }}</td>
+                    <td>
+                        <a href="{{ url_for('drivers.detail', driver_id=d.id) }}" class="btn btn-outline btn-sm">View</a>
+                        {% if current_user.is_admin %}
+                        <a href="{{ url_for('drivers.edit', driver_id=d.id) }}" class="btn btn-outline btn-sm">Edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="icon">👤</div><p>No drivers found</p></div>
+    {% endif %}
+</div>
+{% endblock %}

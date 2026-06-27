@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block page_title %}Trips{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('trips.create') }}" class="btn btn-primary">+ Schedule Trip</a>
+{% endblock %}
+
+{% block content %}
+<div class="filters">
+    <a href="{{ url_for('trips.index') }}" class="filter-pill {% if not status_filter %}active{% endif %}">All</a>
+    <a href="{{ url_for('trips.index', status='scheduled') }}" class="filter-pill {% if status_filter == 'scheduled' %}active{% endif %}">Scheduled</a>
+    <a href="{{ url_for('trips.index', status='in_progress') }}" class="filter-pill {% if status_filter == 'in_progress' %}active{% endif %}">In Progress</a>
+    <a href="{{ url_for('trips.index', status='completed') }}" class="filter-pill {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+</div>
+
+<div class="card">
+    {% if trips %}
+    <table>
+        <thead>
+            <tr><th>Code</th><th>Route</th><th>Vehicle</th><th>Driver</th><th>Status</th><th>Distance</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for t in trips %}
+            <tr>
+                <td><strong>{{ t.trip_code }}</strong></td>
+                <td>{{ t.origin }} → {{ t.destination }}</td>
+                <td>{{ t.vehicle.plate_number if t.vehicle else '—' }}</td>
+                <td>{{ t.driver.name if t.driver else '—' }}</td>
+                <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+                <td>{{ t.distance_km or '—' }} km</td>
+                <td><a href="{{ url_for('trips.detail', trip_id=t.id) }}" class="btn btn-outline btn-sm">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="icon">🛣️</div><p>No trips found</p></div>
+    {% endif %}
+</div>
+{% endblock %}

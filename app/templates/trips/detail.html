@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}Trip {{ trip.trip_code }}{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('trips.index') }}" class="btn btn-outline">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="detail-grid">
+    <div class="detail-item"><label>Trip Code</label><p>{{ trip.trip_code }}</p></div>
+    <div class="detail-item"><label>Status</label><p><span class="badge badge-{{ trip.status }}">{{ trip.status }}</span></p></div>
+    <div class="detail-item"><label>Origin</label><p>{{ trip.origin }}</p></div>
+    <div class="detail-item"><label>Destination</label><p>{{ trip.destination }}</p></div>
+    <div class="detail-item"><label>Vehicle</label><p>{{ trip.vehicle.plate_number if trip.vehicle else '—' }}</p></div>
+    <div class="detail-item"><label>Driver</label><p>{{ trip.driver.name if trip.driver else '—' }}</p></div>
+    <div class="detail-item"><label>Distance</label><p>{{ trip.distance_km or '—' }} km</p></div>
+    <div class="detail-item"><label>Fuel Used</label><p>{{ trip.fuel_used_liters or '—' }} L</p></div>
+    <div class="detail-item"><label>Cargo</label><p>{{ trip.cargo_description or '—' }} ({{ trip.cargo_weight_kg or '—' }} kg)</p></div>
+    <div class="detail-item"><label>Scheduled</label><p>{{ trip.scheduled_start or '—' }}</p></div>
+</div>
+
+<div class="btn-group" style="margin-top:1rem;">
+    {% if trip.status == 'scheduled' %}
+    <form method="POST" action="{{ url_for('trips.start_trip', trip_id=trip.id) }}" style="display:inline;">
+        <button type="submit" class="btn btn-success">Start Trip</button>
+    </form>
+    {% endif %}
+    {% if trip.status == 'in_progress' %}
+    <form method="POST" action="{{ url_for('trips.complete_trip', trip_id=trip.id) }}" style="display:inline-flex;gap:0.5rem;align-items:center;">
+        <input type="number" step="0.1" name="distance_km" class="form-control" placeholder="Distance (km)" style="width:150px;">
+        <input type="number" step="0.1" name="fuel_used_liters" class="form-control" placeholder="Fuel (L)" style="width:120px;">
+        <button type="submit" class="btn btn-success">Complete Trip</button>
+    </form>
+    {% endif %}
+    {% if current_user.is_admin and trip.status in ['scheduled', 'in_progress'] %}
+    <form method="POST" action="{{ url_for('trips.cancel_trip', trip_id=trip.id) }}" style="display:inline;" onsubmit="return confirm('Cancel this trip?')">
+        <button type="submit" class="btn btn-danger">Cancel Trip</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

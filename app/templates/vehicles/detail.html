@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}{{ vehicle.plate_number }}{% endblock %}
+{% block top_actions %}
+{% if current_user.is_admin %}
+<a href="{{ url_for('vehicles.edit', vehicle_id=vehicle.id) }}" class="btn btn-outline">Edit</a>
+{% endif %}
+<a href="{{ url_for('vehicles.index') }}" class="btn btn-outline">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="detail-grid">
+    <div class="detail-item"><label>Plate Number</label><p>{{ vehicle.plate_number }}</p></div>
+    <div class="detail-item"><label>Make / Model</label><p>{{ vehicle.make }} {{ vehicle.model }}</p></div>
+    <div class="detail-item"><label>Year</label><p>{{ vehicle.year }}</p></div>
+    <div class="detail-item"><label>Type</label><p>{{ vehicle.vehicle_type }}</p></div>
+    <div class="detail-item"><label>Fuel Type</label><p>{{ vehicle.fuel_type }}</p></div>
+    <div class="detail-item"><label>Status</label><p><span class="badge badge-{{ vehicle.status }}">{{ vehicle.status }}</span></p></div>
+    <div class="detail-item"><label>Odometer</label><p>{{ "{:,.0f}".format(vehicle.odometer_km|float) }} km</p></div>
+    <div class="detail-item"><label>Fuel Level</label><p>{{ vehicle.fuel_level_pct|float|round|int }}%</p></div>
+    <div class="detail-item"><label>Location</label><p>{{ vehicle.current_location or '—' }}</p></div>
+    <div class="detail-item"><label>Capacity</label><p>{{ vehicle.capacity_kg or '—' }} kg</p></div>
+    <div class="detail-item"><label>Insurance Expiry</label><p>{{ vehicle.insurance_expiry or '—' }}</p></div>
+    <div class="detail-item"><label>Registration Expiry</label><p>{{ vehicle.registration_expiry or '—' }}</p></div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header"><h3 class="card-title">Recent Trips</h3></div>
+        {% if trips %}
+        <table>
+            <thead><tr><th>Code</th><th>Route</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for t in trips %}
+                <tr>
+                    <td><a href="{{ url_for('trips.detail', trip_id=t.id) }}">{{ t.trip_code }}</a></td>
+                    <td>{{ t.origin }} → {{ t.destination }}</td>
+                    <td><span class="badge badge-{{ t.status }}">{{ t.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p style="color:var(--text-muted);">No trips recorded.</p>{% endif %}
+    </div>
+    <div class="card">
+        <div class="card-header"><h3 class="card-title">Maintenance History</h3></div>
+        {% if maintenance %}
+        <table>
+            <thead><tr><th>Type</th><th>Date</th><th>Cost</th></tr></thead>
+            <tbody>
+                {% for m in maintenance %}
+                <tr>
+                    <td>{{ m.maintenance_type }}</td>
+                    <td>{{ m.service_date }}</td>
+                    <td>{{ "{:,.0f}".format(m.cost_rwf|float) }} RWF</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p style="color:var(--text-muted);">No maintenance records.</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

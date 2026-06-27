@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page_title %}Maintenance{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('maintenance.create') }}" class="btn btn-primary">+ Add Record</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if records %}
+    <table>
+        <thead>
+            <tr><th>Vehicle</th><th>Type</th><th>Description</th><th>Date</th><th>Cost (RWF)</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.vehicle.plate_number if r.vehicle else '—' }}</td>
+                <td>{{ r.maintenance_type }}</td>
+                <td>{{ r.description[:60] }}</td>
+                <td>{{ r.service_date }}</td>
+                <td>{{ "{:,.0f}".format(r.cost_rwf|float) }}</td>
+                <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+                <td>
+                    {% if current_user.is_admin and r.status != 'completed' %}
+                    <form method="POST" action="{{ url_for('maintenance.complete', record_id=r.id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-success btn-sm">Complete</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="icon">🔧</div><p>No maintenance records</p></div>
+    {% endif %}
+</div>
+{% endblock %}

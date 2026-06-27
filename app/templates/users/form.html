@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block page_title %}{{ 'Edit' if user else 'Add' }} User{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;">
+    <form method="POST">
+        {% if not user %}
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        {% endif %}
+        <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="full_name" class="form-control" value="{{ user.full_name if user else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ user.email if user else '' }}" required>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Role</label>
+                <select name="role" class="form-control">
+                    <option value="user" {% if user and user.role == 'user' %}selected{% endif %}>User</option>
+                    <option value="admin" {% if user and user.role == 'admin' %}selected{% endif %}>Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" value="{{ user.phone if user else '' }}" placeholder="+250...">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Password{% if user %} (leave blank to keep current){% endif %}</label>
+            <input type="password" name="password" class="form-control" {% if not user %}required{% endif %}>
+        </div>
+        {% if user %}
+        <div class="form-check" style="margin-bottom:1rem;">
+            <input type="checkbox" name="is_active" id="is_active" {% if user.is_active %}checked{% endif %}>
+            <label for="is_active">Active</label>
+        </div>
+        {% endif %}
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">{{ 'Update' if user else 'Create' }} User</button>
+            <a href="{{ url_for('users.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

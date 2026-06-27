@@ -1,0 +1,53 @@
+# Horizon Express Fleet Monitoring — Cursor Rules
+
+## Project Overview
+AI-driven fleet monitoring system for **Horizon Express Ltd** (Kigali, Rwanda).
+Stack: Python 3.10+, Flask, SQLAlchemy, MySQL, Jinja2 templates.
+
+## Architecture
+- `app/` — Flask application package
+  - `models/` — SQLAlchemy ORM models (one file per entity)
+  - `routes/` — Flask blueprints (one per feature area)
+  - `services/` — Business logic (AI engine, export service)
+  - `utils/` — Decorators, helpers
+  - `templates/` — Jinja2 HTML templates
+  - `static/` — CSS, JS assets
+- `database/schema.sql` — MySQL schema (source of truth for DB structure)
+- `run.py` — Application entry point
+- `seed_data.py` — Database seeding script
+
+## Coding Conventions
+- Use Flask blueprints for all route modules
+- Protect admin-only routes with `@admin_required` decorator from `app.utils.decorators`
+- PDF and Excel exports are **admin-only** — never expose export routes to normal users
+- Use `log_activity()` for audit-worthy actions
+- Match existing naming: snake_case for Python, kebab-case for URL prefixes
+- Keep templates extending `base.html`; use existing CSS classes from `static/css/style.css`
+- Currency is RWF (Rwandan Franc); locations reference Rwanda cities
+
+## User Roles
+- **admin** — Full access including user management, vehicle/driver CRUD, report exports
+- **user** — View assigned vehicles, manage trips/fuel/maintenance for their fleet subset
+
+## Default Credentials
+- Admin: `admin` / `admin`
+- Demo users: see `seed_data.py`
+
+## Database
+- MySQL 8.0+ with utf8mb4
+- Config via `.env` (copy from `.env.example`)
+- Run schema: `mysql -u root -p < database/schema.sql`
+- Seed data: `python seed_data.py`
+
+## Do Not
+- Commit `.env` or secrets
+- Add export capabilities for non-admin users
+- Change admin credentials in seed without updating README
+- Use synchronous external AI APIs without user-provided keys
+
+## Testing Changes
+```bash
+pip install -r requirements.txt
+python seed_data.py
+python run.py
+```

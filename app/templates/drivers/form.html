@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block page_title %}{{ 'Edit' if driver else 'Add' }} Driver{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:700px;">
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Linked User Account</label>
+            <select name="user_id" class="form-control">
+                <option value="">— None —</option>
+                {% for u in users %}
+                <option value="{{ u.id }}" {% if driver and driver.user_id == u.id %}selected{% endif %}>{{ u.full_name }} ({{ u.username }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">License Number</label>
+                <input type="text" name="license_number" class="form-control" value="{{ driver.license_number if driver else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">License Category</label>
+                <input type="text" name="license_category" class="form-control" value="{{ driver.license_category if driver else 'C' }}" required placeholder="C, D, E">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">License Expiry</label>
+                <input type="date" name="license_expiry" class="form-control" value="{{ driver.license_expiry if driver else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-control">
+                    {% for s in ['available','on_trip','off_duty','suspended'] %}
+                    <option value="{{ s }}" {% if driver and driver.status == s %}selected{% endif %}>{{ s|replace('_',' ')|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Emergency Contact</label>
+                <input type="text" name="emergency_contact" class="form-control" value="{{ driver.emergency_contact if driver else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Emergency Phone</label>
+                <input type="text" name="emergency_phone" class="form-control" value="{{ driver.emergency_phone if driver else '' }}" placeholder="+250...">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">{{ 'Update' if driver else 'Create' }} Driver</button>
+            <a href="{{ url_for('drivers.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

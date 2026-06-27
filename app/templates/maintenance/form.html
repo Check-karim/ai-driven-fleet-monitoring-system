@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block page_title %}Add Maintenance Record{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:700px;">
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Vehicle</label>
+            <select name="vehicle_id" class="form-control" required>
+                {% for v in vehicles %}
+                <option value="{{ v.id }}">{{ v.plate_number }} — {{ v.make }} {{ v.model }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Type</label>
+                <select name="maintenance_type" class="form-control">
+                    {% for t in ['routine','repair','inspection','tire','oil_change','brake','other'] %}
+                    <option value="{{ t }}">{{ t|replace('_',' ')|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-control">
+                    <option value="scheduled">Scheduled</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Service Date</label>
+                <input type="date" name="service_date" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Next Service Date</label>
+                <input type="date" name="next_service_date" class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Cost (RWF)</label>
+                <input type="number" name="cost_rwf" class="form-control" value="0">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Odometer at Service (km)</label>
+                <input type="number" step="0.1" name="odometer_at_service" class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Service Provider</label>
+            <input type="text" name="service_provider" class="form-control" placeholder="Auto garage name">
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Save Record</button>
+            <a href="{{ url_for('maintenance.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

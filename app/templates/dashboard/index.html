@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">🚚</div>
+        <div>
+            <div class="stat-value">{{ stats.total_vehicles }}</div>
+            <div class="stat-label">Total Vehicles</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div>
+            <div class="stat-value">{{ stats.active_vehicles }}</div>
+            <div class="stat-label">Active Vehicles</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon blue">🛣️</div>
+        <div>
+            <div class="stat-value">{{ stats.on_trip }}</div>
+            <div class="stat-label">On Trip</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">🔧</div>
+        <div>
+            <div class="stat-value">{{ stats.maintenance }}</div>
+            <div class="stat-label">In Maintenance</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">👤</div>
+        <div>
+            <div class="stat-value">{{ stats.total_drivers }}</div>
+            <div class="stat-label">Drivers</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">🔔</div>
+        <div>
+            <div class="stat-value">{{ stats.unread_alerts }}</div>
+            <div class="stat-label">Active Alerts</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid-3">
+    <div>
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">Fleet Status</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="fleetChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Trips</h3>
+                <a href="{{ url_for('trips.index') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            {% if recent_trips %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Code</th><th>Route</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for trip in recent_trips %}
+                        <tr>
+                            <td><a href="{{ url_for('trips.detail', trip_id=trip.id) }}">{{ trip.trip_code }}</a></td>
+                            <td>{{ trip.origin }} → {{ trip.destination }}</td>
+                            <td><span class="badge badge-{{ trip.status }}">{{ trip.status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state"><div class="icon">🛣️</div><p>No trips yet</p></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div>
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">Cost Overview (RWF)</h3>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Fuel Costs</label>
+                    <p>{{ "{:,.0f}".format(stats.total_fuel_cost) }}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Maintenance</label>
+                    <p>{{ "{:,.0f}".format(stats.total_maintenance_cost) }}</p>
+                </div>
+                <div class="detail-item">
+                    <label>Active Trips</label>
+                    <p>{{ stats.active_trips }}</p>
+                </div>
+                <div class="detail-item">
+                    <label>AI Insights</label>
+                    <p>{{ stats.ai_insights }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">Active Alerts</h3>
+                <a href="{{ url_for('alerts.index') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            {% for alert in recent_alerts %}
+            <div class="insight-card">
+                <div class="insight-header">
+                    <span class="insight-title">{{ alert.title }}</span>
+                    <span class="badge badge-{{ alert.severity }}">{{ alert.severity }}</span>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-muted);">{{ alert.message[:100] }}</p>
+            </div>
+            {% else %}
+            <div class="empty-state"><div class="icon">✅</div><p>No active alerts</p></div>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">AI Insights</h3>
+                <a href="{{ url_for('ai.index') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            {% for insight in top_insights %}
+            <div class="insight-card">
+                <div class="insight-header">
+                    <span class="insight-title">{{ insight.title }}</span>
+                    <span class="badge badge-{{ insight.impact_level }}">{{ insight.impact_level }}</span>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-muted);">{{ insight.description[:120] }}...</p>
+                <div class="confidence-bar"><div class="confidence-fill" style="width:{{ insight.confidence_score }}%"></div></div>
+            </div>
+            {% else %}
+            <div class="empty-state"><div class="icon">🤖</div><p>No insights yet. {% if current_user.is_admin %}<a href="{{ url_for('ai.index') }}">Generate insights</a>{% endif %}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('fleetChart');
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Active', 'On Trip', 'Maintenance', 'Inactive'],
+        datasets: [{
+            data: [{{ vehicle_status_data.active }}, {{ vehicle_status_data.on_trip }}, {{ vehicle_status_data.maintenance }}, {{ vehicle_status_data.inactive }}],
+            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#64748b'],
+            borderWidth: 0,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 16 } } }
+    }
+});
+</script>
+{% endblock %}

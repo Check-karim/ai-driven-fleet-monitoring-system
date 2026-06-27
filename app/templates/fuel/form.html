@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block page_title %}Log Fuel{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;">
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Vehicle</label>
+            <select name="vehicle_id" class="form-control" required>
+                {% for v in vehicles %}
+                <option value="{{ v.id }}">{{ v.plate_number }} — {{ v.make }} {{ v.model }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Driver (optional)</label>
+            <select name="driver_id" class="form-control">
+                <option value="">— None —</option>
+                {% for d in drivers %}
+                <option value="{{ d.id }}">{{ d.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Liters</label>
+                <input type="number" step="0.1" name="liters" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cost (RWF)</label>
+                <input type="number" name="cost_rwf" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Odometer (km)</label>
+            <input type="number" step="0.1" name="odometer_km" class="form-control" required>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Fuel Station</label>
+                <input type="text" name="fuel_station" class="form-control" placeholder="Total Energies">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" name="location" class="form-control" placeholder="Kigali">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Save Fuel Log</button>
+            <a href="{{ url_for('fuel.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

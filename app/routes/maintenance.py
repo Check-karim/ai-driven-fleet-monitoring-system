@@ -4,13 +4,14 @@ from datetime import datetime
 from app.extensions import db
 from app.models.maintenance import MaintenanceRecord
 from app.models.vehicle import Vehicle
-from app.utils.decorators import admin_required, log_activity
+from app.utils.decorators import admin_required, manager_required, log_activity
 
 maintenance_bp = Blueprint("maintenance", __name__)
 
 
 @maintenance_bp.route("/")
 @login_required
+@manager_required
 def index():
     status_filter = request.args.get("status", "")
     q = MaintenanceRecord.query
@@ -24,6 +25,7 @@ def index():
 
 @maintenance_bp.route("/create", methods=["GET", "POST"])
 @login_required
+@manager_required
 def create():
     if current_user.is_admin:
         vehicles = Vehicle.query.all()

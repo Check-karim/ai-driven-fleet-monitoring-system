@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block page_title %}Add Maintenance Record{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('maintenance.index') }}" class="btn btn-outline">← Go Back</a>
+{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width:700px;">

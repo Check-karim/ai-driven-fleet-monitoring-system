@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block page_title %}Trip {{ trip.trip_code }}{% endblock %}
 {% block top_actions %}
-<a href="{{ url_for('trips.index') }}" class="btn btn-outline">Back</a>
+<a href="{{ url_for('trips.index') }}" class="btn btn-outline">← Go Back</a>
 {% endblock %}
 
 {% block content %}
@@ -30,6 +30,10 @@
         <input type="number" step="0.1" name="fuel_used_liters" class="form-control" placeholder="Fuel (L)" style="width:120px;">
         <button type="submit" class="btn btn-success">Complete Trip</button>
     </form>
+    {% if current_user.is_driver %}
+    <a href="{{ url_for('tracking.update_location') }}" class="btn btn-outline">Update Location</a>
+    <a href="{{ url_for('fuel.create') }}" class="btn btn-outline">Log Fuel</a>
+    {% endif %}
     {% endif %}
     {% if current_user.is_admin and trip.status in ['scheduled', 'in_progress'] %}
     <form method="POST" action="{{ url_for('trips.cancel_trip', trip_id=trip.id) }}" style="display:inline;" onsubmit="return confirm('Cancel this trip?')">

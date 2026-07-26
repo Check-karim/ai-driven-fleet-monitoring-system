@@ -20,7 +20,8 @@ def create_app():
 
     with app.app_context():
         db.create_all()
-        from app.utils.bootstrap import ensure_default_admin
+        from app.utils.bootstrap import ensure_default_admin, ensure_role_enum
+        ensure_role_enum()
         ensure_default_admin()
 
     from app.models.user import User
@@ -59,10 +60,10 @@ def create_app():
     @app.context_processor
     def inject_globals():
         from flask_login import current_user
-        from app.models.alert import Alert
+        from app.utils.access import scoped_alert_query
         unread = 0
         if current_user.is_authenticated:
-            unread = Alert.query.filter_by(is_read=False, is_resolved=False).count()
+            unread = scoped_alert_query().filter_by(is_read=False, is_resolved=False).count()
         return {
             "company_name": "Horizon Express Ltd",
             "company_location": "Kigali, Rwanda",

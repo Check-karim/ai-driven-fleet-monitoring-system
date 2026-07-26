@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block page_title %}Driver Dashboard{% endblock %}
+
+{% block content %}
+{% if not driver %}
+<div class="alert alert-warning">
+    Your account is marked as a driver, but no driver profile is linked yet.
+    Please contact an administrator.
+</div>
+{% else %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">🛣️</div>
+        <div>
+            <div class="stat-value">{{ stats.my_trips }}</div>
+            <div class="stat-label">My Trips</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">▶️</div>
+        <div>
+            <div class="stat-value">{{ stats.active_trips }}</div>
+            <div class="stat-label">Active Now</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">📅</div>
+        <div>
+            <div class="stat-value">{{ stats.scheduled_trips }}</div>
+            <div class="stat-label">Scheduled</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">🔔</div>
+        <div>
+            <div class="stat-value">{{ stats.unread_alerts }}</div>
+            <div class="stat-label">My Alerts</div>
+        </div>
+    </div>
+</div>
+
+{% if active_trip %}
+<div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-header">
+        <h3 class="card-title">Current Trip</h3>
+        <span class="badge badge-in_progress">In Progress</span>
+    </div>
+    <div class="detail-grid">
+        <div class="detail-item"><label>Code</label><p>{{ active_trip.trip_code }}</p></div>
+        <div class="detail-item"><label>Route</label><p>{{ active_trip.origin }} → {{ active_trip.destination }}</p></div>
+        <div class="detail-item"><label>Vehicle</label><p>{{ active_trip.vehicle.plate_number if active_trip.vehicle else '—' }}</p></div>
+        <div class="detail-item"><label>Started</label><p>{{ active_trip.actual_start or '—' }}</p></div>
+    </div>
+    <div class="btn-group" style="margin-top:1rem;">
+        <a href="{{ url_for('trips.detail', trip_id=active_trip.id) }}" class="btn btn-primary">Open Trip</a>
+        <a href="{{ url_for('tracking.update_location') }}" class="btn btn-outline">Update Location</a>
+        <a href="{{ url_for('fuel.create') }}" class="btn btn-outline">Log Fuel</a>
+    </div>
+</div>
+{% endif %}
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">My Profile</h3>
+        </div>
+        <div class="detail-grid">
+            <div class="detail-item"><label>Status</label><p><span class="badge badge-{{ driver.status }}">{{ driver.status|replace('_',' ')|title }}</span></p></div>
+            <div class="detail-item"><label>Rating</label><p>{{ '%.1f'|format(stats.rating) if stats.rating is not none else '—' }}</p></div>
+            <div class="detail-item"><label>License</label><p>{{ driver.license_number }} ({{ driver.license_category }})</p></div>
+            <div class="detail-item"><label>License Expiry</label><p>{{ stats.license_expiry or '—' }}</p></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Recent Alerts</h3>
+            <a href="{{ url_for('alerts.index') }}" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        {% if recent_alerts %}
+        <ul class="list-plain">
+            {% for alert in recent_alerts %}
+            <li>
+                <strong>{{ alert.title }}</strong>
+                <span class="badge badge-{{ alert.severity }}">{{ alert.severity }}</span>
+                <p class="text-muted">{{ alert.message[:120] }}{% if alert.message|length > 120 %}…{% endif %}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state"><p>No active alerts</p></div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+    <div class="card-header">
+        <h3 class="card-title">My Trips</h3>
+        <a href="{{ url_for('trips.index') }}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    {% if recent_trips %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Code</th><th>Route</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for trip in recent_trips %}
+                <tr>
+                    <td>{{ trip.trip_code }}</td>
+                    <td>{{ trip.origin }} → {{ trip.destination }}</td>
+                    <td><span class="badge badge-{{ trip.status }}">{{ trip.status }}</span></td>
+                    <td><a href="{{ url_for('trips.detail', trip_id=trip.id) }}" class="btn btn-outline btn-sm">Open</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><p>No trips assigned yet</p></div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

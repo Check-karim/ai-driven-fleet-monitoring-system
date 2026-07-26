@@ -5,29 +5,30 @@
 <section class="hero">
     <div class="public-container hero-inner">
         <div class="hero-content">
-            <span class="hero-badge">🇷🇼 Based in Kigali, Rwanda</span>
-            <h1>Smart Fleet Monitoring for <span class="text-gradient">Modern Logistics</span></h1>
+            <span class="hero-badge">Horizon Express Ltd · Kigali, Rwanda</span>
+            <h1><span class="text-gradient">AI-Driven Fleet Monitoring</span></h1>
             <p class="hero-lead">
-                Horizon Express Ltd delivers goods across Rwanda with an AI-powered fleet platform
-                that tracks vehicles, optimizes routes, and keeps your operations running smoothly.
+                An intelligent platform designed to improve the efficiency and management of fleet
+                operations at Horizon Express Ltd. Collect vehicle location, fuel usage, and driver
+                activity — then use AI to generate insights and alerts for better decisions.
             </p>
             <div class="hero-actions">
                 <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Access Fleet Portal</a>
-                <a href="{{ url_for('auth.register') }}" class="btn btn-outline btn-lg">Create Account</a>
-                <a href="{{ url_for('public.about') }}" class="btn btn-outline btn-lg">Learn About Us</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline btn-lg">Register as Manager</a>
+                <a href="{{ url_for('public.about') }}" class="btn btn-outline btn-lg">Learn More</a>
             </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <strong>50+</strong>
-                    <span>Vehicles Managed</span>
+                    <strong>Managers</strong>
+                    <span>Monitor &amp; decide</span>
                 </div>
                 <div class="hero-stat">
-                    <strong>24/7</strong>
-                    <span>Live Tracking</span>
+                    <strong>Admins</strong>
+                    <span>Full control</span>
                 </div>
                 <div class="hero-stat">
-                    <strong>AI</strong>
-                    <span>Predictive Insights</span>
+                    <strong>Drivers</strong>
+                    <span>Report &amp; receive alerts</span>
                 </div>
             </div>
         </div>
@@ -52,13 +53,6 @@
                     </div>
                 </div>
             </div>
-            <div class="hero-card hero-card-float">
-                <span class="hero-float-icon">🤖</span>
-                <div>
-                    <strong>AI Insight</strong>
-                    <p>Maintenance due in 320 km — RAB 505E</p>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -66,39 +60,39 @@
 <section class="section">
     <div class="public-container">
         <div class="section-header">
-            <h2>Why Horizon Express?</h2>
-            <p>End-to-end fleet management built for Rwanda's roads and logistics demands.</p>
+            <h2><span class="text-gradient">How the system works</span></h2>
+            <p>Real-time operational data, AI analysis, and role-based access for everyone involved.</p>
         </div>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">📍</div>
-                <h3>Live GPS Tracking</h3>
-                <p>Monitor every vehicle in real time across Kigali, Gisenyi, Huye, and beyond on an interactive map.</p>
+                <h3>Collect real-time data</h3>
+                <p>Track vehicle location, fuel usage, and trip activity across Rwanda’s logistics corridors.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🤖</div>
-                <h3>AI-Driven Insights</h3>
-                <p>Predictive maintenance, fuel anomaly detection, and route optimization powered by smart analytics.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🛣️</div>
-                <h3>Trip Management</h3>
-                <p>Schedule deliveries, track cargo, and manage trips from origin to destination with full visibility.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔧</div>
-                <h3>Maintenance & Fuel</h3>
-                <p>Keep vehicles road-ready with service records, fuel logs, and automated expiry alerts.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔔</div>
-                <h3>Smart Alerts</h3>
-                <p>Get notified about insurance, licenses, low fuel, and AI-predicted issues before they become problems.</p>
+                <h3>AI insights &amp; alerts</h3>
+                <p>Analyze fleet data to surface predictive maintenance, fuel anomalies, and actionable alerts.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
-                <h3>Reports & Analytics</h3>
-                <p>Administrators export PDF and Excel reports for compliance, planning, and business decisions.</p>
+                <h3>Manager dashboard</h3>
+                <p>Fleet managers monitor vehicles, view reports and insights, and coordinate day-to-day operations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Administrator control</h3>
+                <p>Administrators manage users, vehicles, drivers, and export PDF/Excel reports for planning.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Driver contributions</h3>
+                <p>Drivers start and complete trips, log fuel, update location, and receive the alerts they need.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Better coordination</h3>
+                <p>A user-friendly portal that improves monitoring, coordination, and overall fleet performance.</p>
             </div>
         </div>
     </div>
@@ -107,8 +101,8 @@
 <section class="section section-alt">
     <div class="public-container cta-banner">
         <div>
-            <h2>Ready to manage your fleet smarter?</h2>
-            <p>Sign in to the Horizon Express fleet portal to access dashboards, tracking, and AI insights.</p>
+            <h2><span class="text-gradient">Ready to improve fleet performance?</span></h2>
+            <p>Sign in to the Horizon Express portal — managers, administrators, and drivers each get the tools they need.</p>
         </div>
         <a href="{{ url_for('auth.register') }}" class="btn btn-outline btn-lg">Register</a>
         <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Sign In to Portal</a>

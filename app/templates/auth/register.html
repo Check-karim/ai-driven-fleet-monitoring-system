@@ -11,14 +11,15 @@
 <body>
     <div class="login-page">
         <div class="login-top-links">
+            <a href="{{ url_for('public.index') }}" class="btn-back">← Go Back</a>
             <a href="{{ url_for('public.index') }}">Home</a>
             <a href="{{ url_for('public.about') }}">About Us</a>
         </div>
         <div class="login-card" style="max-width:480px;">
             <div class="login-header">
                 <div class="login-logo">🚛</div>
-                <h1>Create Account</h1>
-                <p>Register as a fleet user &mdash; Horizon Express Ltd</p>
+                <h1><span class="text-gradient">Create Account</span></h1>
+                <p>Register as a fleet manager &mdash; Horizon Express Ltd</p>
             </div>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
@@ -35,24 +36,33 @@
                 <div class="form-group">
                     <label class="form-label" for="full_name">Full Name</label>
                     <input type="text" id="full_name" name="full_name" class="form-control"
-                           value="{{ full_name or '' }}" placeholder="Jean Pierre Uwimana" required autofocus>
+                           value="{{ full_name or '' }}" placeholder="Jean Pierre Uwimana"
+                           required autofocus minlength="2" maxlength="100"
+                           pattern="[A-Za-z][A-Za-z\s]*"
+                           title="Letters and spaces only">
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label" for="username">Username</label>
                         <input type="text" id="username" name="username" class="form-control"
-                               value="{{ username or '' }}" placeholder="jpierre" required minlength="3">
+                               value="{{ username or '' }}" placeholder="jpierre"
+                               required minlength="3" maxlength="50"
+                               pattern="[A-Za-z][A-Za-z0-9_]*"
+                               title="Must start with a letter; letters, numbers, underscore only; no spaces">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="phone">Phone (optional)</label>
-                        <input type="text" id="phone" name="phone" class="form-control"
-                               value="{{ phone or '' }}" placeholder="+250788...">
+                        <input type="tel" id="phone" name="phone" class="form-control"
+                               value="{{ phone or '' }}" placeholder="+250788000000"
+                               maxlength="20" pattern="\+?[0-9]+"
+                               title="Digits and an optional leading + only">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="email">Email</label>
                     <input type="email" id="email" name="email" class="form-control"
-                           value="{{ email or '' }}" placeholder="you@example.com" required>
+                           value="{{ email or '' }}" placeholder="you@example.com"
+                           required maxlength="120">
                 </div>
                 <div class="form-row">
                     <div class="form-group">
@@ -71,9 +81,9 @@
                 </button>
             </form>
 
-            <p style="text-align:center;margin-top:1.5rem;font-size:0.85rem;color:var(--text-muted);">
+            <p class="auth-footer-text">
                 Already have an account?
-                <a href="{{ url_for('auth.login') }}" style="color:var(--primary-light);font-weight:600;">Sign In</a>
+                <a href="{{ url_for('auth.login') }}" class="auth-footer-link">Sign In</a>
             </p>
         </div>
     </div>

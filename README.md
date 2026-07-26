@@ -31,20 +31,22 @@ An AI-driven fleet monitoring platform for **Horizon Express Ltd**, a logistics 
 
 ### User Roles
 
-| Capability | Admin | User |
-|---|:---:|:---:|
-| Dashboard & analytics | ✅ | ✅ (assigned fleet) |
-| View vehicles, drivers, trips | ✅ | ✅ (assigned) |
-| Schedule & manage trips | ✅ | ✅ |
-| Log fuel & maintenance | ✅ | ✅ |
-| Live GPS tracking | ✅ | ✅ (assigned) |
-| AI insights | ✅ | ✅ (view) |
-| Manage alerts | ✅ | ✅ |
-| **Export PDF reports** | ✅ | ❌ |
-| **Export Excel reports** | ✅ | ❌ |
-| User management | ✅ | ❌ |
-| Vehicle/driver CRUD | ✅ | ❌ |
-| Regenerate AI insights | ✅ | ❌ |
+| Capability | Admin | Fleet Manager | Driver |
+|---|:---:|:---:|:---:|
+| Dashboard & analytics | ✅ | ✅ (assigned fleet) | ✅ (own trips) |
+| View vehicles & drivers | ✅ | ✅ (assigned) | — |
+| Schedule trips | ✅ | ✅ | — |
+| Start / complete trips | ✅ | ✅ | ✅ (assigned) |
+| Log fuel | ✅ | ✅ | ✅ (own) |
+| Update vehicle location | ✅ | ✅ | ✅ (active trip) |
+| Maintenance records | ✅ | ✅ | — |
+| Live GPS tracking | ✅ | ✅ (assigned) | ✅ (own vehicles) |
+| AI insights | ✅ | ✅ (view) | — |
+| Receive & manage alerts | ✅ | ✅ | ✅ (own) |
+| **Export PDF / Excel** | ✅ | ❌ | ❌ |
+| User management | ✅ | ❌ | ❌ |
+| Vehicle/driver CRUD | ✅ | ❌ | ❌ |
+| Regenerate AI insights | ✅ | ❌ | ❌ |
 
 ## Quick Start
 
@@ -88,7 +90,9 @@ mysql -u root -p < database/schema.sql
 python seed_data.py
 ```
 
-This loads demo vehicles, trips, drivers, and sample users. The **admin** account (`admin` / `admin`) is also created automatically on first app startup if missing.
+This loads predefined demo vehicles, trips, drivers, fuel logs, maintenance, GPS points, alerts, and AI insights.
+If the DB already has fleet rows, use `python seed_data.py --force` to clear demo data and reload.
+The **admin** account (`admin` / `admin`) is predefined and also created automatically on first app startup if missing.
 
 ### 5. Run the application
 
@@ -102,12 +106,16 @@ Open **http://localhost:5000** for the public homepage, or sign in to access the
 
 | Role | Username | Password |
 |------|----------|----------|
-| Admin | `admin` | `admin` |
-| User | `jpierre` | `password123` |
-| User | `mclaire` | `password123` |
-| User | `ehabimana` | `password123` |
+| Administrator | `admin` | `admin` |
+| Fleet Manager | `jpierre` | `password123` |
+| Fleet Manager | `mclaire` | `password123` |
+| Fleet Manager | `ehabimana` | `password123` |
+| Driver | `pniyonzima` | `password123` |
+| Driver | `auwase` | `password123` |
+| Driver | `dmugisha` | `password123` |
+| Driver | `gingabire` | `password123` |
 
-New users can also **self-register** at `/register` (normal user role only).
+New accounts can **self-register** at `/register` as fleet managers only. Driver accounts are created by an administrator (and linked to a driver profile). Admin credentials remain predefined (`admin` / `admin`).
 
 ## Project Structure
 

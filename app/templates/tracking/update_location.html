@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}Update Location{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('tracking.index') }}" class="btn btn-outline">← Go Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;">
+    <p class="text-muted" style="margin-bottom:1rem;">
+        Submit the vehicle’s current location so managers can monitor the fleet in real time.
+    </p>
+    {% if not vehicles %}
+    <div class="empty-state">
+        <p>No vehicle is available for location updates. Start an assigned trip first.</p>
+    </div>
+    {% else %}
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label">Vehicle</label>
+            <select name="vehicle_id" class="form-control" required {% if vehicles|length == 1 %}disabled{% endif %}>
+                {% for v in vehicles %}
+                <option value="{{ v.id }}">{{ v.plate_number }} — {{ v.make }} {{ v.model }}</option>
+                {% endfor %}
+            </select>
+            {% if vehicles|length == 1 %}
+            <input type="hidden" name="vehicle_id" value="{{ vehicles[0].id }}">
+            {% endif %}
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Latitude</label>
+                <input type="number" step="any" name="latitude" class="form-control"
+                       value="{{ vehicles[0].current_lat or '' }}" required placeholder="-1.9403">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Longitude</label>
+                <input type="number" step="any" name="longitude" class="form-control"
+                       value="{{ vehicles[0].current_lng or '' }}" required placeholder="29.8739">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Location description</label>
+                <input type="text" name="location" class="form-control"
+                       value="{{ vehicles[0].current_location or '' }}" placeholder="Kigali, Gasabo">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Speed (km/h)</label>
+                <input type="number" step="0.1" name="speed_kmh" class="form-control" placeholder="60">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Save Location</button>
+            <a href="{{ url_for('tracking.index') }}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,39 +1,66 @@
 {% extends "base.html" %}
 {% block page_title %}{{ 'Edit' if user else 'Add' }} User{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('users.index') }}" class="btn btn-outline">← Go Back</a>
+{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width:600px;">
+    <div class="card-header" style="margin-bottom:1rem;">
+        <h3 class="card-title">{{ 'Update user information' if user else 'Create a new user' }}</h3>
+    </div>
     <form method="POST">
         {% if not user %}
         <div class="form-group">
             <label class="form-label">Username</label>
-            <input type="text" name="username" class="form-control" required>
+            <input type="text" name="username" class="form-control"
+                   required minlength="3" maxlength="50"
+                   pattern="[A-Za-z][A-Za-z0-9_]*"
+                   title="Must start with a letter; letters, numbers, underscore only; no spaces">
+        </div>
+        {% else %}
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" value="{{ user.username }}" disabled>
+            <small class="text-muted">Username cannot be changed.</small>
         </div>
         {% endif %}
         <div class="form-group">
             <label class="form-label">Full Name</label>
-            <input type="text" name="full_name" class="form-control" value="{{ user.full_name if user else '' }}" required>
+            <input type="text" name="full_name" class="form-control"
+                   value="{{ user.full_name if user else '' }}"
+                   required minlength="2" maxlength="100"
+                   pattern="[A-Za-z][A-Za-z\s]*"
+                   title="Letters and spaces only">
         </div>
         <div class="form-group">
             <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-control" value="{{ user.email if user else '' }}" required>
+            <input type="email" name="email" class="form-control"
+                   value="{{ user.email if user else '' }}"
+                   required maxlength="120">
         </div>
         <div class="form-row">
             <div class="form-group">
                 <label class="form-label">Role</label>
                 <select name="role" class="form-control">
-                    <option value="user" {% if user and user.role == 'user' %}selected{% endif %}>User</option>
-                    <option value="admin" {% if user and user.role == 'admin' %}selected{% endif %}>Admin</option>
+                    <option value="user" {% if user and user.role == 'user' %}selected{% endif %}>Fleet Manager</option>
+                    <option value="driver" {% if user and user.role == 'driver' %}selected{% endif %}>Driver</option>
+                    <option value="admin" {% if user and user.role == 'admin' %}selected{% endif %}>Administrator</option>
                 </select>
             </div>
             <div class="form-group">
                 <label class="form-label">Phone</label>
-                <input type="text" name="phone" class="form-control" value="{{ user.phone if user else '' }}" placeholder="+250...">
+                <input type="tel" name="phone" class="form-control"
+                       value="{{ user.phone if user else '' }}"
+                       placeholder="+250788000000" maxlength="20"
+                       pattern="\+?[0-9]+"
+                       title="Digits and an optional leading + only">
             </div>
         </div>
         <div class="form-group">
             <label class="form-label">Password{% if user %} (leave blank to keep current){% endif %}</label>
-            <input type="password" name="password" class="form-control" {% if not user %}required{% endif %}>
+            <input type="password" name="password" class="form-control"
+                   {% if not user %}required{% endif %} minlength="6">
         </div>
         {% if user %}
         <div class="form-check" style="margin-bottom:1rem;">
@@ -42,9 +69,15 @@
         </div>
         {% endif %}
         <div class="btn-group">
-            <button type="submit" class="btn btn-primary">{{ 'Update' if user else 'Create' }} User</button>
+            <button type="submit" class="btn btn-primary">{{ 'Save Changes' if user else 'Create User' }}</button>
             <a href="{{ url_for('users.index') }}" class="btn btn-outline">Cancel</a>
         </div>
     </form>
+    {% if user and user.username != 'admin' and user.id != current_user.id %}
+    <form method="POST" action="{{ url_for('users.delete', user_id=user.id) }}" style="margin-top:1rem;"
+          onsubmit="return confirm('Remove user {{ user.username }}? This cannot be undone.');">
+        <button type="submit" class="btn btn-danger">Remove User</button>
+    </form>
+    {% endif %}
 </div>
 {% endblock %}

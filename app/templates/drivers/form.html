@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block page_title %}{{ 'Edit' if driver else 'Add' }} Driver{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('drivers.index') }}" class="btn btn-outline">← Go Back</a>
+{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width:700px;">
@@ -40,11 +43,18 @@
         <div class="form-row">
             <div class="form-group">
                 <label class="form-label">Emergency Contact</label>
-                <input type="text" name="emergency_contact" class="form-control" value="{{ driver.emergency_contact if driver else '' }}">
+                <input type="text" name="emergency_contact" class="form-control"
+                       value="{{ driver.emergency_contact if driver else '' }}"
+                       pattern="[A-Za-z][A-Za-z\s]*"
+                       title="Letters and spaces only">
             </div>
             <div class="form-group">
                 <label class="form-label">Emergency Phone</label>
-                <input type="text" name="emergency_phone" class="form-control" value="{{ driver.emergency_phone if driver else '' }}" placeholder="+250...">
+                <input type="tel" name="emergency_phone" class="form-control"
+                       value="{{ driver.emergency_phone if driver else '' }}"
+                       placeholder="+250788000000" maxlength="20"
+                       pattern="\+?[0-9]+"
+                       title="Digits and an optional leading + only">
             </div>
         </div>
         <div class="btn-group">

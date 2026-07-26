@@ -3,6 +3,13 @@ from flask_login import login_user, logout_user, login_required, current_user
 from app.extensions import db
 from app.models.user import User
 from app.utils.decorators import log_activity
+from app.utils.validators import (
+    validate_email,
+    validate_full_name,
+    validate_password,
+    validate_phone,
+    validate_username,
+)
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -43,18 +50,15 @@ def register():
         confirm_password = request.form.get("confirm_password", "")
 
         errors = []
-        if not username or len(username) < 3:
-            errors.append("Username must be at least 3 characters.")
-        if username == "admin":
-            errors.append("This username is reserved.")
-        if not full_name:
-            errors.append("Full name is required.")
-        if not email or "@" not in email:
-            errors.append("A valid email address is required.")
-        if len(password) < 6:
-            errors.append("Password must be at least 6 characters.")
-        if password != confirm_password:
-            errors.append("Passwords do not match.")
+        for err in (
+            validate_username(username),
+            validate_full_name(full_name),
+            validate_email(email),
+            validate_phone(phone),
+            validate_password(password, confirm_password),
+        ):
+            if err:
+                errors.append(err)
 
         if not errors and User.query.filter_by(username=username).first():
             errors.append("Username is already taken.")

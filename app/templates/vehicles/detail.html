@@ -4,7 +4,7 @@
 {% if current_user.is_admin %}
 <a href="{{ url_for('vehicles.edit', vehicle_id=vehicle.id) }}" class="btn btn-outline">Edit</a>
 {% endif %}
-<a href="{{ url_for('vehicles.index') }}" class="btn btn-outline">Back</a>
+<a href="{{ url_for('vehicles.index') }}" class="btn btn-outline">← Go Back</a>
 {% endblock %}
 
 {% block content %}

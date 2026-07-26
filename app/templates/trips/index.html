@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block page_title %}Trips{% endblock %}
 {% block top_actions %}
+{% if not current_user.is_driver %}
 <a href="{{ url_for('trips.create') }}" class="btn btn-primary">+ Schedule Trip</a>
+{% endif %}
 {% endblock %}
 
 {% block content %}

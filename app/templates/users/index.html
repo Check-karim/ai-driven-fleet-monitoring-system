@@ -5,32 +5,52 @@
 {% endblock %}
 
 {% block content %}
+<div class="card" style="margin-bottom:1rem;">
+    <p class="text-muted" style="font-size:0.85rem;margin:0;">
+        Manage fleet managers, drivers, and other admins. The predefined <strong>admin</strong> account stays protected.
+        Use <strong>Edit</strong> to update a user, or <strong>Remove</strong> to delete them.
+    </p>
+</div>
 <div class="card">
-    <table>
-        <thead>
-            <tr><th>Username</th><th>Full Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
-        </thead>
-        <tbody>
-            {% for u in users %}
-            <tr>
-                <td><strong>{{ u.username }}</strong></td>
-                <td>{{ u.full_name }}</td>
-                <td>{{ u.email }}</td>
-                <td><span class="badge badge-{{ u.role }}">{{ u.role }}</span></td>
-                <td>{% if u.is_active %}<span class="badge badge-active">Active</span>{% else %}<span class="badge badge-inactive">Inactive</span>{% endif %}</td>
-                <td>
-                    {% if u.username != 'admin' %}
-                    <a href="{{ url_for('users.edit', user_id=u.id) }}" class="btn btn-outline btn-sm">Edit</a>
-                    <form method="POST" action="{{ url_for('users.toggle_active', user_id=u.id) }}" style="display:inline;">
-                        <button type="submit" class="btn btn-outline btn-sm">{{ 'Deactivate' if u.is_active else 'Activate' }}</button>
-                    </form>
-                    {% else %}
-                    <span style="color:var(--text-muted);font-size:0.8rem;">Protected</span>
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    {% if users %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Username</th><th>Full Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td><strong>{{ u.username }}</strong></td>
+                    <td>{{ u.full_name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="badge badge-{{ u.role }}">{{ u.role_label }}</span></td>
+                    <td>{% if u.is_active %}<span class="badge badge-active">Active</span>{% else %}<span class="badge badge-inactive">Inactive</span>{% endif %}</td>
+                    <td>
+                        {% if u.username == 'admin' %}
+                        <span style="color:var(--text-muted);font-size:0.8rem;">Protected</span>
+                        {% else %}
+                        <div class="btn-group" style="flex-wrap:wrap;">
+                            <a href="{{ url_for('users.edit', user_id=u.id) }}" class="btn btn-outline btn-sm">Edit</a>
+                            <form method="POST" action="{{ url_for('users.toggle_active', user_id=u.id) }}" style="display:inline;">
+                                <button type="submit" class="btn btn-outline btn-sm">{{ 'Deactivate' if u.is_active else 'Activate' }}</button>
+                            </form>
+                            {% if u.id != current_user.id %}
+                            <form method="POST" action="{{ url_for('users.delete', user_id=u.id) }}" style="display:inline;"
+                                  onsubmit="return confirm('Remove user {{ u.username }}? This cannot be undone.');">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><p>No users found</p></div>
+    {% endif %}
 </div>
 {% endblock %}

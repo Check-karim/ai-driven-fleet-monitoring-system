@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block page_title %}Live Tracking{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('tracking.update_location') }}" class="btn btn-primary">Update Location</a>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -9,6 +12,7 @@
 <div class="card" style="margin-bottom:1rem;">
     <p style="color:var(--text-muted);font-size:0.85rem;">
         Real-time fleet positions across Rwanda. Click a marker for vehicle details.
+        {% if current_user.is_driver %}Drivers can submit location updates for their active trip vehicle.{% endif %}
     </p>
 </div>
 <div id="map"></div>

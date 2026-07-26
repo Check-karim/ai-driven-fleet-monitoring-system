@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block page_title %}Log Fuel{% endblock %}
+{% block top_actions %}
+<a href="{{ url_for('fuel.index') }}" class="btn btn-outline">← Go Back</a>
+{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width:600px;">
@@ -12,6 +15,13 @@
                 {% endfor %}
             </select>
         </div>
+        {% if lock_driver and drivers %}
+        <input type="hidden" name="driver_id" value="{{ drivers[0].id }}">
+        <div class="form-group">
+            <label class="form-label">Driver</label>
+            <input type="text" class="form-control" value="{{ drivers[0].name }}" disabled>
+        </div>
+        {% else %}
         <div class="form-group">
             <label class="form-label">Driver (optional)</label>
             <select name="driver_id" class="form-control">
@@ -21,6 +31,7 @@
                 {% endfor %}
             </select>
         </div>
+        {% endif %}
         <div class="form-row">
             <div class="form-group">
                 <label class="form-label">Liters</label>

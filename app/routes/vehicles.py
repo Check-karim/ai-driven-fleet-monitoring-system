@@ -4,21 +4,20 @@ from sqlalchemy import desc
 from app.extensions import db
 from app.models.vehicle import Vehicle
 from app.models.user import User
-from app.utils.decorators import admin_required, log_activity
+from app.utils.access import scoped_vehicle_query
+from app.utils.decorators import admin_required, manager_required, log_activity
 from datetime import datetime
 
 vehicles_bp = Blueprint("vehicles", __name__)
 
 
 def _vehicle_query():
-    q = Vehicle.query
-    if not current_user.is_admin:
-        q = q.filter_by(assigned_user_id=current_user.id)
-    return q
+    return scoped_vehicle_query()
 
 
 @vehicles_bp.route("/")
 @login_required
+@manager_required
 def index():
     status_filter = request.args.get("status", "")
     q = _vehicle_query()

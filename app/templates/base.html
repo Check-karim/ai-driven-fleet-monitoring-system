@@ -15,7 +15,7 @@
             <div class="sidebar-brand">
                 <h1>
                     <span class="logo-icon">🚛</span>
-                    Horizon Express
+                    <span class="text-gradient">Horizon Express</span>
                 </h1>
                 <p>{{ company_location }}</p>
             </div>
@@ -28,30 +28,41 @@
                     <a href="{{ url_for('tracking.index') }}" class="nav-link {% if request.endpoint and 'tracking' in request.endpoint %}active{% endif %}">
                         <span class="icon">📍</span> Live Tracking
                     </a>
+                    {% if current_user.is_driver %}
+                    <a href="{{ url_for('tracking.update_location') }}" class="nav-link {% if request.endpoint == 'tracking.update_location' %}active{% endif %}">
+                        <span class="icon">📡</span> Update Location
+                    </a>
+                    {% endif %}
                 </div>
                 <div class="nav-section">
-                    <div class="nav-section-title">Fleet Operations</div>
+                    <div class="nav-section-title">{% if current_user.is_driver %}My Operations{% else %}Fleet Operations{% endif %}</div>
+                    {% if not current_user.is_driver %}
                     <a href="{{ url_for('vehicles.index') }}" class="nav-link {% if request.endpoint and 'vehicles' in request.endpoint %}active{% endif %}">
                         <span class="icon">🚚</span> Vehicles
                     </a>
                     <a href="{{ url_for('drivers.index') }}" class="nav-link {% if request.endpoint and 'drivers' in request.endpoint %}active{% endif %}">
                         <span class="icon">👤</span> Drivers
                     </a>
+                    {% endif %}
                     <a href="{{ url_for('trips.index') }}" class="nav-link {% if request.endpoint and 'trips' in request.endpoint %}active{% endif %}">
-                        <span class="icon">🛣️</span> Trips
+                        <span class="icon">🛣️</span> {% if current_user.is_driver %}My Trips{% else %}Trips{% endif %}
                     </a>
+                    {% if not current_user.is_driver %}
                     <a href="{{ url_for('maintenance.index') }}" class="nav-link {% if request.endpoint and 'maintenance' in request.endpoint %}active{% endif %}">
                         <span class="icon">🔧</span> Maintenance
                     </a>
+                    {% endif %}
                     <a href="{{ url_for('fuel.index') }}" class="nav-link {% if request.endpoint and 'fuel' in request.endpoint %}active{% endif %}">
-                        <span class="icon">⛽</span> Fuel Logs
+                        <span class="icon">⛽</span> {% if current_user.is_driver %}Log Fuel{% else %}Fuel Logs{% endif %}
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Intelligence</div>
+                    {% if not current_user.is_driver %}
                     <a href="{{ url_for('ai.index') }}" class="nav-link {% if request.endpoint and 'ai' in request.endpoint %}active{% endif %}">
                         <span class="icon">🤖</span> AI Insights
                     </a>
+                    {% endif %}
                     <a href="{{ url_for('alerts.index') }}" class="nav-link {% if request.endpoint and 'alerts' in request.endpoint %}active{% endif %}">
                         <span class="icon">🔔</span> Alerts
                         {% if unread_alerts > 0 %}<span class="nav-badge">{{ unread_alerts }}</span>{% endif %}
@@ -70,13 +81,13 @@
                 {% endif %}
             </nav>
             <div class="sidebar-footer">
-                <div class="user-info">
+                <a href="{{ url_for('users.profile') }}" class="user-info user-info-link {% if request.endpoint == 'users.profile' %}active{% endif %}" title="Update your information">
                     <div class="user-avatar">{{ current_user.full_name[0] }}</div>
                     <div class="user-details">
                         <div class="name">{{ current_user.full_name }}</div>
-                        <div class="role">{{ current_user.role }}</div>
+                        <div class="role">{{ current_user.role_label }} · Edit profile</div>
                     </div>
-                </div>
+                </a>
                 <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm" style="width:100%;margin-top:0.75rem;justify-content:center;">Logout</a>
             </div>
         </aside>

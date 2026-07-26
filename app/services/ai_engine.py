@@ -294,3 +294,20 @@ def _generate_system_alerts():
                 vehicle_id=ins.vehicle_id,
             )
             db.session.add(alert)
+
+    # License expiry alerts for drivers (so they receive them in the portal)
+    for d in Driver.query.all():
+        days = (d.license_expiry - date.today()).days
+        if 0 < days <= LICENSE_WARNING_DAYS:
+            existing = Alert.query.filter_by(
+                driver_id=d.id, alert_type="license", is_resolved=False
+            ).first()
+            if not existing:
+                alert = Alert(
+                    alert_type="license",
+                    severity="high" if days < 7 else "medium",
+                    title=f"License expiring: {d.name}",
+                    message=f"Your driver license expires in {days} days ({d.license_number}).",
+                    driver_id=d.id,
+                )
+                db.session.add(alert)

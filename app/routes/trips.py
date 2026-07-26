@@ -7,16 +7,14 @@ from app.extensions import db
 from app.models.trip import Trip
 from app.models.vehicle import Vehicle
 from app.models.driver import Driver
-from app.utils.decorators import admin_required, log_activity
+from app.utils.access import scoped_trip_query
+from app.utils.decorators import admin_required, manager_required, log_activity
 
 trips_bp = Blueprint("trips", __name__)
 
 
 def _trip_query():
-    q = Trip.query
-    if not current_user.is_admin:
-        q = q.join(Vehicle).filter(Vehicle.assigned_user_id == current_user.id)
-    return q
+    return scoped_trip_query()
 
 
 def _generate_trip_code():
@@ -44,6 +42,7 @@ def detail(trip_id):
 
 @trips_bp.route("/create", methods=["GET", "POST"])
 @login_required
+@manager_required
 def create():
     if current_user.is_admin:
         vehicles = Vehicle.query.filter(Vehicle.status.in_(["active", "on_trip"])).all()

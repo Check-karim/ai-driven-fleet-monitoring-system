@@ -26,12 +26,13 @@ Stack: Python 3.10+, Flask, SQLAlchemy, MySQL, Jinja2 templates.
 - Currency is RWF (Rwandan Franc); locations reference Rwanda cities
 
 ## User Roles
-- **admin** — Full access including user management, vehicle/driver CRUD, report exports
-- **user** — View assigned vehicles, manage trips/fuel/maintenance for their fleet subset
+- **admin** — Full access including user management, vehicle/driver CRUD, report exports (credentials predefined: `admin` / `admin`)
+- **user** — Fleet manager: view assigned vehicles, manage trips/fuel/maintenance for their fleet subset
+- **driver** — Provide operational data (start/complete trips, log fuel, update location) and receive scoped alerts
 
 ## Default Credentials
-- Admin: `admin` / `admin`
-- Demo users: see `seed_data.py`
+- Admin: `admin` / `admin` (predefined — do not change without updating README)
+- Demo managers/drivers: see `seed_data.py`
 
 ## Database
 - MySQL 8.0+ with utf8mb4

@@ -3,16 +3,21 @@ from flask_login import login_required, current_user
 from datetime import datetime
 from app.extensions import db
 from app.models.alert import Alert
-from app.utils.decorators import admin_required, log_activity
+from app.utils.access import scoped_alert_query
+from app.utils.decorators import log_activity
 
 alerts_bp = Blueprint("alerts", __name__)
+
+
+def _alert_or_404(alert_id):
+    return scoped_alert_query().filter_by(id=alert_id).first_or_404()
 
 
 @alerts_bp.route("/")
 @login_required
 def index():
     severity_filter = request.args.get("severity", "")
-    q = Alert.query
+    q = scoped_alert_query()
     if request.args.get("resolved") == "1":
         q = q.filter_by(is_resolved=True)
     else:
@@ -26,7 +31,7 @@ def index():
 @alerts_bp.route("/<int:alert_id>/read", methods=["POST"])
 @login_required
 def mark_read(alert_id):
-    alert = Alert.query.get_or_404(alert_id)
+    alert = _alert_or_404(alert_id)
     alert.is_read = True
     db.session.commit()
     return redirect(url_for("alerts.index"))
@@ -35,7 +40,7 @@ def mark_read(alert_id):
 @alerts_bp.route("/<int:alert_id>/resolve", methods=["POST"])
 @login_required
 def resolve(alert_id):
-    alert = Alert.query.get_or_404(alert_id)
+    alert = _alert_or_404(alert_id)
     alert.is_resolved = True
     alert.is_read = True
     alert.resolved_at = datetime.utcnow()
@@ -49,7 +54,9 @@ def resolve(alert_id):
 @alerts_bp.route("/mark-all-read", methods=["POST"])
 @login_required
 def mark_all_read():
-    Alert.query.filter_by(is_read=False).update({"is_read": True})
-    db.session.commit()
+    ids = [a.id for a in scoped_alert_query().filter_by(is_read=False).all()]
+    if ids:
+        Alert.query.filter(Alert.id.in_(ids)).update({"is_read": True}, synchronize_session=False)
+        db.session.commit()
     flash("All alerts marked as read.", "info")
     return redirect(url_for("alerts.index"))

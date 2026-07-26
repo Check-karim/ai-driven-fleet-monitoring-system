@@ -11,13 +11,14 @@
 <body>
     <div class="login-page">
         <div class="login-top-links">
+            <a href="{{ url_for('public.index') }}" class="btn-back">← Go Back</a>
             <a href="{{ url_for('public.index') }}">Home</a>
             <a href="{{ url_for('public.about') }}">About Us</a>
         </div>
         <div class="login-card">
             <div class="login-header">
                 <div class="login-logo">🚛</div>
-                <h1>Horizon Express Ltd</h1>
+                <h1><span class="text-gradient">Horizon Express Ltd</span></h1>
                 <p>AI Fleet Monitoring System &mdash; Kigali, Rwanda</p>
             </div>
 
@@ -34,20 +35,24 @@
             <form method="POST" action="{{ url_for('auth.login') }}">
                 <div class="form-group">
                     <label class="form-label" for="username">Username</label>
-                    <input type="text" id="username" name="username" class="form-control" placeholder="Enter username" required autofocus>
+                    <input type="text" id="username" name="username" class="form-control"
+                           placeholder="Enter username" required autofocus
+                           pattern="[A-Za-z][A-Za-z0-9_]*"
+                           title="Username must start with a letter and contain no spaces">
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
+                    <input type="password" id="password" name="password" class="form-control"
+                           placeholder="Enter password" required>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.75rem;">Sign In</button>
             </form>
 
-            <p style="text-align:center;margin-top:1.5rem;font-size:0.85rem;color:var(--text-muted);">
+            <p class="auth-footer-text">
                 Don't have an account?
-                <a href="{{ url_for('auth.register') }}" style="color:var(--primary-light);font-weight:600;">Register</a>
+                <a href="{{ url_for('auth.register') }}" class="auth-footer-link">Register</a>
             </p>
-            <p style="text-align:center;margin-top:0.75rem;font-size:0.75rem;color:var(--text-muted);">
+            <p class="auth-hint-text">
                 Admin: <strong>admin</strong> / <strong>admin</strong>
             </p>
         </div>
